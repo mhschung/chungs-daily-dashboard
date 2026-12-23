@@ -73,6 +73,18 @@ Chung 在手機上逐項標註調整出來的規格，細節見 [`dashboard/SETU
 
 另一個踩過的坑：不要用 `widget.create_map_widget` 或其他卡片冒充跳轉卡，點了不會跳到聊天室。
 
+## 等候事項的催辦評估（2026-12-23 新增）
+
+「等候」不只是放著等。每筆等候事項在**它自己的內容文字裡**評估並寫明：等誰／等什麼、從何時開始等、有沒有期限、依期限與重要性評估何時該催辦（例如「1/5 截止，12/30 若無消息建議催」）；已過建議催辦時點仍無消息，內容明寫「已到建議催辦時點」。
+
+刻意**不新增 tag、標籤或版面元素**——催辦資訊是內容的一部分，不是新欄位，版面維持原樣不亂。這條規則同樣寫進每日更新排程的 body（見 [`dashboard/daily-refresh-cron.md`](dashboard/daily-refresh-cron.md)），晨間更新時逐筆重新評估。
+
+## 晨間簡報與會議前備忘（2026-12-23 新增）
+
+dashboard 之外，同一套「散落資料自動彙整」的邏輯也用在晨間簡報：每天早上約 07:09 把當天 primary 日曆行程送到主聊天室，並對每個**會議型行程**附 2–4 行備忘——查日曆事件描述、最近相關 Gmail 往來、dashboard 裡相關的待辦／等候，寫明上次談到哪、答應過什麼、還欠誰回覆、今天可能要決定的事；查不到脈絡就明寫「無相關紀錄」，不硬湊。
+
+邊界（Chung 定義）：備忘只出現在當天簡報，不存檔、不寫進日曆事件；**不另外發會議前提醒**——Google Calendar 本來就有推播，再疊一層只會重複吵人。範本見 [`dashboard/morning-briefing-cron.md`](dashboard/morning-briefing-cron.md)。
+
 ## 同步規則
 
 - 事項在任何聊天室更新或結案，**同回合同步 dashboard**（移除或更改狀態），不留過期項目，不要等隔天早上排程才清。
@@ -124,7 +136,8 @@ Chung 在手機上逐項標註調整出來的規格，細節見 [`dashboard/SETU
 ├── README.md                              # 本文件：系統總覽與套用步驟
 ├── dashboard/
 │   ├── SETUP.md                           # dashboard 設立規格（資料模型、分類、版面）
-│   └── daily-refresh-cron.md              # 每日更新排程的指令範本（cron body）
+│   ├── daily-refresh-cron.md              # 每日更新排程的指令範本（cron body）
+│   └── morning-briefing-cron.md           # 晨間簡報＋會議前備忘的指令範本（cron body）
 └── skills/
     ├── todo_chat_board/SKILL.md           # 「看待辦」skill（只列待辦）
     └── tracking_chat_board/SKILL.md       # 「看追蹤」skill（只列追蹤＋等候）
