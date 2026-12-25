@@ -165,3 +165,7 @@ dashboard 之外，同一套「散落資料自動彙整」的邏輯也用在晨�
 ## 出處
 
 Chung 的個人系統，2026-12-17～18 定義完成，之後依日常使用持續微調。文件中的分組名稱、標題文字是 Chung 的設定範例，套用時換成自己的即可；分類原則、狀態定義、版面規格與深連結限制是這套系統真正可複製的部分。
+
+## Space 原始碼
+
+`space/` 是 Chung's Daily Space 的完整原始碼（單一 index.html＋space.json；不含圖示）。index.html 內的 dash-data 已換成範例佔位資料。初學者用法：把這個 repo 連結給你的 Muse，請它「照 space/ 原始碼重建一個相同的 Space」，再依本 README 的分類與同步規則，把你的待辦資料填入 dash-data 並設定晨間更新排程。

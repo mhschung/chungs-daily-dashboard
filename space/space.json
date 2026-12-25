@@ -1,0 +1,8 @@
+{
+  "description": "A personal dashboard showing everything Muse is tracking, what needs attention, and upcoming calendar events.",
+  "entry": "index.html",
+  "name": "Chung's Daily",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "chung-s-muse-dash"
+}
