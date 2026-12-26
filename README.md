@@ -63,6 +63,17 @@ Chung 在手機上逐項標註調整出來的規格，細節見 [`dashboard/SETU
 - 永不顯示「小憩片刻」（填字遊戲）區塊。
 - 行程排除使用者指定與自己無關的項目（Chung 的設定是「病房會議」）。
 
+## 今日一覽格式（2026-12-26 定版）
+
+標題下方有一區「今日一覽」，用條列快速交代今天的重點。格式規則：
+
+- **條列式**：每點一筆 `glance` 條目，不要把多點寫成一段流水帳，也不要在文字裡自己加行首符號——渲染時自動在行首加上圓點。
+- **圓點顏色分兩種**：藍點（`tone: "blue"`）＝一般資訊（今天行程、已完成或進行中的事）；琥珀點（`tone: "amber"`）＝提醒／需要注意的事（例如已到建議催辦時點）。
+- **同色合併大外框**：同顏色圓點的項目合併在同一個大外框下條列（藍點一框、琥珀提醒一框），項目間以細分隔線區隔，不要每項獨立一個框。
+- **每項兩行內**：文字盡量精簡，英文詞改中文短詞（例如 welcome dinner 寫「歡迎晚宴」），刪金額等贅字；**未決定的事不用特別提出**（例如午餐還沒決定吃什麼，就不要寫進一覽）。
+
+這套格式同時寫進每日更新排程與 index.html 的格式註解，晨間更新與手動「更新daily」都照此寫。
+
 ## 已知限制：Space 內深連結跳不動聊天室
 
 這是整套設計的關鍵前提，2026-12-17 實測：
@@ -157,9 +168,13 @@ dashboard 之外，同一套「散落資料自動彙整」的邏輯也用在晨�
 │   ├── SETUP.md                           # dashboard 設立規格（資料模型、分類、版面）
 │   ├── daily-refresh-cron.md              # 每日更新排程的指令範本（cron body）
 │   └── morning-briefing-cron.md           # 晨間簡報＋會議前備忘的指令範本（cron body）
-└── skills/
-    ├── todo_chat_board/SKILL.md           # 「看待辦」skill（只列待辦）
-    └── tracking_chat_board/SKILL.md       # 「看追蹤」skill（只列追蹤＋等候）
+├── skills/
+│   ├── todo_chat_board/SKILL.md           # 「看待辦」skill（只列待辦）
+│   └── tracking_chat_board/SKILL.md       # 「看追蹤」skill（只列追蹤＋等候）
+└── space/
+    ├── index.html                         # Space 完整原始碼（資料已範例化）
+    ├── space.json                         # Space 設定
+    └── AGENTS.md                          # Space 建置說明
 ```
 
 ## 出處
@@ -168,4 +183,4 @@ Chung 的個人系統，2026-12-17～18 定義完成，之後依日常使用持�
 
 ## Space 原始碼
 
-`space/` 是 Chung's Daily Space 的完整原始碼（單一 index.html＋space.json；不含圖示）。index.html 內的 dash-data 已換成範例佔位資料。初學者用法：把這個 repo 連結給你的 Muse，請它「照 space/ 原始碼重建一個相同的 Space」，再依本 README 的分類與同步規則，把你的待辦資料填入 dash-data 並設定晨間更新排程。
+`space/` 是 Chung's Daily Space 的完整原始碼（單一 index.html＋space.json＋AGENTS.md；不含圖示、無資料庫）。index.html 內的 dash-data 已換成範例佔位資料（工作／生活／購物與消費／其他四組範例，今日一覽示範藍點合併一框＋琥珀提醒一框），版面與 JS 邏輯與線上版相同。初學者用法：把這個 repo 連結給你的 Muse，請它「照 space/ 原始碼重建一個相同的 Space」，再依本 README 的分類、今日一覽格式與同步規則，把你的待辦資料填入 dash-data 並設定晨間更新排程。

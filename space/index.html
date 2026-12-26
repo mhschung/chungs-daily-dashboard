@@ -36,10 +36,12 @@
   .intro-date{color:var(--muted);font-size:15px;margin:0;font-weight:600;flex:none}
   h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:4px 0 0;letter-spacing:-.02em;font-weight:800}
   .updated{color:var(--muted);font-size:12.5px;margin:0;text-align:right}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
-  .chip{background:var(--card);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
-  .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
-  .chip .dot.amber{background:#d99a16}
+  .chips{display:flex;flex-direction:column;gap:8px;margin:12px 0 2px}
+  .chip-group{background:var(--card);border-radius:22px;padding:5px 16px}
+  .chip{padding:7px 0;font-size:14.5px;font-weight:600;display:flex;align-items:flex-start;gap:10px;line-height:1.55}
+  .chip + .chip{border-top:1px solid #efeee6}
+  .chip .marker{flex:none;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:7px}
+  .chip-group.amber .chip .marker{background:#d99a16}
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start;margin-top:16px}
   .layout.no-rail{grid-template-columns:minmax(0,1fr)}
   h2.section-title{font-size:clamp(19px,2.6vw,24px);margin:0 0 10px;letter-spacing:-.01em}
@@ -219,6 +221,12 @@
   </div>
 </dialog>
 
+<!-- 今日一覽（glance）格式規則（每次更新 daily 照此寫）：
+     條列式、每點一筆 glance 條目，渲染時自動在行首加上圓點（blue／amber），
+     同色圓點合併在同一個大外框下（藍點一框、amber 提醒一框），不要每點獨立一框；
+     不要把多點寫成一段流水帳，也不要在 text 裡自己加行首符號。
+     每項盡量限縮在兩行內：英文詞改中文短詞，未決定的事不用特別提出。
+     blue＝一般資訊，amber＝提醒／已到建議催辦時點。 -->
 <script type="application/json" id="dash-data">
 {
   "comingUp": [
@@ -230,11 +238,36 @@
           "time": "09:00–10:00"
         }
       ]
+    },
+    {
+      "date": "1月2日（星期五）",
+      "items": [
+        {
+          "name": "範例行程：專案會議",
+          "time": "14:00–15:00"
+        }
+      ]
+    },
+    {
+      "date": "1月3日（星期六）",
+      "items": []
     }
   ],
   "glance": [
     {
-      "text": "範例：今天無行程；一封確認信已寄出，等對方回饋。",
+      "text": "範例：今天一場會議，下午空檔處理文件。",
+      "tone": "blue"
+    },
+    {
+      "text": "範例：確認信已寄出，等對方回覆。",
+      "tone": "blue"
+    },
+    {
+      "text": "範例：預算申請已下修，1/5 截止。",
+      "tone": "blue"
+    },
+    {
+      "text": "範例：明天上午戶外活動，留意天氣保暖。",
       "tone": "blue"
     },
     {
@@ -246,30 +279,22 @@
     {
       "color": "#4a7d4f",
       "id": "work",
-      "name": "工作",
       "items": [
         {
           "chatId": "",
           "chatName": "工作",
           "date": "等對方回饋",
-          "details": "範例細節",
+          "details": "範例細節：等誰、等什麼、自何時等、期限與建議催辦時點都寫在內容裡。",
           "id": "ex1",
           "request": "",
           "source": "追蹤事項",
           "status": "waiting",
           "summary": "等合作方回饋，自 1/1 起等候，建議 1/8 若無消息再確認。",
           "title": "範例：合作專案"
-        }
-      ]
-    },
-    {
-      "color": "#c2617a",
-      "id": "life",
-      "name": "生活",
-      "items": [
+        },
         {
           "chatId": "",
-          "chatName": "生活",
+          "chatName": "工作",
           "date": "待決定 · 1/5 截止",
           "details": "範例細節",
           "id": "ex2",
@@ -279,32 +304,65 @@
           "summary": "金額是否調整待決定，1/5 截止。",
           "title": "範例：預算決定"
         }
-      ]
+      ],
+      "name": "工作"
+    },
+    {
+      "color": "#c2617a",
+      "id": "life",
+      "items": [
+        {
+          "chatId": "",
+          "chatName": "生活",
+          "date": "等確認時間",
+          "details": "範例細節",
+          "id": "ex3",
+          "request": "",
+          "source": "追蹤事項",
+          "status": "waiting",
+          "summary": "已提出兩個時段，等對方確認。",
+          "title": "範例：聚餐時間確認"
+        }
+      ],
+      "name": "生活"
     },
     {
       "color": "#d98a4b",
       "id": "shopping",
-      "name": "購物與消費",
       "items": [
         {
           "chatId": "",
           "chatName": "購物與消費",
           "date": "有空再選",
           "details": "未確認不下單。",
-          "id": "ex3",
+          "id": "ex4",
           "request": "",
           "source": "追蹤事項",
           "status": "watching",
-          "summary": "範例商品比價中。",
+          "summary": "範例商品比價中，比較含運費總價。",
           "title": "範例：螢幕懸臂選購"
         }
-      ]
+      ],
+      "name": "購物與消費"
     },
     {
       "color": "#2f55e6",
       "id": "other",
-      "name": "其他",
-      "items": []
+      "items": [
+        {
+          "chatId": "",
+          "chatName": "其他",
+          "date": "每週一早上",
+          "details": "範例細節",
+          "id": "ex5",
+          "request": "",
+          "source": "排程",
+          "status": "watching",
+          "summary": "每週自動執行，安靜不打擾。",
+          "title": "範例：每週自動清理"
+        }
+      ],
+      "name": "其他"
     }
   ],
   "introDate": "星期四，1月1日",
@@ -339,12 +397,17 @@
   document.getElementById("updated-line").textContent = data.updated;
 
   var chips = document.getElementById("glance-chips");
+  var chipGroups = {};
   data.glance.forEach(function(c){
-    var chip = el("span","chip");
-    var dot = el("span","dot" + (c.tone === "amber" ? " amber" : ""));
-    chip.appendChild(dot);
-    chip.appendChild(document.createTextNode(c.text));
-    chips.appendChild(chip);
+    var tone = c.tone === "amber" ? "amber" : "blue";
+    if(!chipGroups[tone]){
+      chipGroups[tone] = el("div","chip-group" + (tone === "amber" ? " amber" : ""));
+      chips.appendChild(chipGroups[tone]);
+    }
+    var chip = el("div","chip");
+    chip.appendChild(el("span","marker"));
+    chip.appendChild(el("span",null,c.text));
+    chipGroups[tone].appendChild(chip);
   });
 
   var needs = allItems.filter(function(x){ return x.item.status === "needs_you"; });
